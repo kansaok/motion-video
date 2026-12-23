@@ -53,7 +53,9 @@ export function batasiLaju(uid, alat, sekarang = Date.now()) {
   if (!kapasitas) return;
   const kunci = `${uid}:${alat}`, lama = bucket.get(kunci) || {isi: kapasitas, pada: sekarang};
   const isi = Math.min(kapasitas, lama.isi + (sekarang - lama.pada) * kapasitas / jendela);
-  if (isi < 1) throw new Error(`batas laju ${alat} tercapai — coba lagi dalam ${Math.ceil((1 - isi) * jendela / kapasitas)} dtk`);
+  /* `jendela` dalam ms, pesan dalam detik. Dulu ms ditulis "dtk": render yang cuma perlu ±173 dtk
+     tampil sebagai "172801 dtk" (±2 hari) dan pengguna mengira diblokir lama. */
+  if (isi < 1) throw new Error(`batas laju ${alat} tercapai — coba lagi dalam ${Math.ceil((1 - isi) * jendela / kapasitas / 1000)} dtk`);
   bucket.set(kunci, {isi: isi - 1, pada: sekarang});
   if (bucket.size > 10_000) bucket.delete(bucket.keys().next().value);
 }

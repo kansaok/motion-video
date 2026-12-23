@@ -111,11 +111,14 @@ app.get('/unduh/:uid/:proyek/:berkas', (req, res) => {
   res.set({
     'Content-Type': {mp4: 'video/mp4', jpg: 'image/jpeg', srt: 'application/x-subrip; charset=utf-8',
       vtt: 'text/vtt; charset=utf-8', txt: 'text/plain; charset=utf-8'}[path.extname(berkas).slice(1).toLowerCase()],
-    'Content-Length': statSync(f).size,
-    'Content-Disposition': `inline; filename="${path.basename(f)}"`,
+    // ?dl=1 memaksa simpan ke disk; tanpa itu, tampil di browser.
+    'Content-Disposition': `${req.query.dl === '1' ? 'attachment' : 'inline'}; filename="${path.basename(f)}"`,
     'Cache-Control': 'private, max-age=3600',
   });
-  createReadStream(f).pipe(res);
+  // sendFile menangani Range (206), Accept-Ranges, ETag, dan Content-Length: perlu untuk Safari/iOS, seek, dan resume unduhan.
+  res.sendFile(f, {dotfiles: 'allow'}, (e) => {
+    if (e && !res.headersSent) res.status(e.status || 500).end();
+  });
 });
 
 app.listen(PORT, () => {
