@@ -97,6 +97,9 @@ render bisa bernilai `dibatalkan`.
   trek musiknya.
 
 ### Diperbaiki
+- MCP: render penuh tidak lagi dibunuh `render macet: jumlah frame tidak bertambah` saat encode atau
+  `periksa`. Jam macet hanya berjalan selama frame dipotret; sesudah frame terakhir penjaganya batas
+  total render. Log `render frame selesai` membuat lama encode terukur.
 - **VO CLI dipercepat dua kali sejak 4 Nov 2026 18:34 WIB** (commit 9e0bff6, P3-02): pemangkasan TTS
   ikut memakai `suara.speed` sebagai `atempo`, padahal speed sudah diterapkan API. VO ber-speed 1,2
   (suara kampanye Cahaya) keluar ±1,44x dan scene memendek mengikutinya. Unggahan MCP tidak terkena

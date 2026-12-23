@@ -92,6 +92,45 @@ test('jalankanPekerja menghentikan render yang tidak menambah frame', async () =
   assert.equal(dibunuh, 4322);
 });
 
+/* Pekerja yang mengirim `pesan` lalu diam (encode/periksa) lebih lama dari macetMs sebelum hasil. */
+const pekerjaDiam = (pesan, diamMs) => () => {
+  const anak = new EventEmitter();
+  anak.pid = 4323;
+  anak.send = () => {
+    for (const p of pesan) anak.emit('message', p);
+    setTimeout(() => anak.emit('message', {hasil: {mp4: 'hasil.mp4'}}), diamMs);
+  };
+  return anak;
+};
+const opsiDiam = {batasMs: 5_000, macetMs: 20, bunuhGrup: () => {}, buatKerja: () => '/tmp/motion-kerja-uji', hapusKerja: () => {}};
+
+test('encode sesudah frame terakhir tidak dibaca macet', async () => {
+  const hasil = await jalankanPekerja(tugas, {...opsiDiam,
+    buatProses: pekerjaDiam([{langkah: 'render'}, {frame: 1721, totalFrame: 1721}], 150)});
+  assert.deepEqual(hasil, {mp4: 'hasil.mp4'});
+});
+
+test('langkah periksa sesudah render tidak dibaca macet', async () => {
+  const hasil = await jalankanPekerja(tugas, {...opsiDiam,
+    buatProses: pekerjaDiam([{langkah: 'render'}, {frame: 60}, {langkah: 'periksa'}], 150)});
+  assert.deepEqual(hasil, {mp4: 'hasil.mp4'});
+});
+
+test('frame yang berhenti di tengah tetap dihentikan', async () => {
+  await assert.rejects(() => jalankanPekerja(tugas, {...opsiDiam,
+    buatProses: pekerjaDiam([{langkah: 'render'}, {frame: 60, totalFrame: 1721}], 150)}), /jumlah frame tidak bertambah/);
+});
+
+test('rasio berikutnya memasang lagi jam macet', async () => {
+  await assert.rejects(() => jalankanPekerja(tugas, {...opsiDiam,
+    buatProses: pekerjaDiam([{langkah: 'render'}, {frame: 100, totalFrame: 100}, {langkah: 'render'}], 150)}), /jumlah frame tidak bertambah/);
+});
+
+test('encode yang macet tetap dihentikan oleh batas total', async () => {
+  await assert.rejects(() => jalankanPekerja(tugas, {...opsiDiam, batasMs: 60,
+    buatProses: pekerjaDiam([{langkah: 'render'}, {frame: 100, totalFrame: 100}], 300)}), /melebihi batas waktu render/);
+});
+
 test('bersihkanTmpYatim menghapus kerja pekerja dan frame lama, bukan render CLI yang sedang jalan', async () => {
   const dir = await mkdtemp(path.join(tmpdir(), 'motion-antrean-'));
   const kerja = path.join(dir, 'motion-kerja-abc');

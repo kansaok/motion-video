@@ -233,12 +233,18 @@ export function jalankanPekerja(t, {
     anak.once('error', (e) => akhir(gagal, e));
     anak.on('message', (/** @type {any} */ pesan) => {
       if (pesan?.langkah) {
-        if (pesan.langkah === 'render') { renderMulai = Date.now(); frameTerakhir = 0; }
+        /* Jam macet hanya berlaku selama frame dipotret. Dulu ia tetap berdetak di `periksa`:
+           r-84084bc3 (18 Des 2026) dibunuh 11 dtk sesudah encode-nya selesai. */
+        renderMulai = pesan.langkah === 'render' ? Date.now() : 0;
+        frameTerakhir = 0;
         onLangkah(pesan.langkah);
       }
       if (typeof pesan?.frame === 'number' && pesan.frame > frameTerakhir) {
         frameTerakhir = pesan.frame;
-        renderMulai = Date.now();
+        /* Sesudah frame terakhir masih ada encode MP4, yang tidak menambah frame dan untuk video
+           ±57 dtk bisa lewat 120 dtk (13 render dibunuh di 100%, 14-23 Des 2026). Dari sini
+           penjaganya batas total (`batasMs`), bukan jam macet. */
+        renderMulai = pesan.totalFrame && pesan.frame >= pesan.totalFrame ? 0 : Date.now();
         onKemajuan(pesan.frame, pesan.totalFrame);
       }
       if (pesan?.hasil) akhir(selesai, pesan.hasil);
@@ -309,6 +315,8 @@ export async function kerjakan(t, {jalankan = jalankanPekerja} = {}) {
     t.kemajuan = hitungKemajuan({frame, totalFrame, mulaiMs: mulaiRender || Date.now(), sekarangMs: Date.now(),
       rasioKe: Math.min(rasioKe, rasioDari), rasioDari});
     simpanStatus(t);
+    // Selisih baris ini dengan langkah berikutnya = lama encode; tanpa ini encode tidak terukur di log.
+    if (totalFrame && frame >= totalFrame) Log.info('render frame selesai', {uid: t.uid, render: t.id, proyek: t.proyek, frame, ms: Date.now() - t0});
   };
   const ac = new AbortController();
   pengendali.set(t.id, ac);
