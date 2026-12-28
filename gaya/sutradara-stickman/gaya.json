@@ -1,0 +1,35 @@
+{
+ "judul": "Sutradara Stickman",
+ "deskripsi": "Film pendek manusia lidi garis tipis dengan palet teduh; akting lewat pose, jeda, dan komposisi.",
+ "cocok": "cerita emosional pendek, persahabatan, kehilangan, harapan, pesan sosial, film hampir tanpa kata",
+ "hindari": "data, tutorial, jualan langsung",
+ "topik": ["cerita", "emosi", "persahabatan", "film pendek", "pesan sosial"],
+ "font": ["inter"],
+ "bersama": ["dasar.js"],
+ "kapsi": {"baris": 28, "maks": 1},
+ "tata": {"jeda": 0.6, "ekorBiasa": 1.4},
+ "scene": [
+  ["Hujan", 4],
+  ["Sendiri", 5],
+  ["Datang", 5],
+  ["Berdua", 4.5],
+  ["Terang", 5]
+ ],
+ "vo": [
+  ["Hujan", "Hari itu hujan, dan ia lupa payungnya."],
+  ["Sendiri", "Orang-orang lewat. Tidak ada yang berhenti."],
+  ["Datang", "Lalu seseorang datang, dan menggeser payungnya sedikit."],
+  ["Berdua", "Bahu mereka sama-sama basah."],
+  ["Terang", "Tapi sejak itu, hujan tidak pernah terasa sama."]
+ ],
+ "sfx": {"hujan": "whoosh-soft", "langkah": "step", "ding": "chime-soft"},
+ "cue": [
+  ["C.Hujan + 0.1", "hujan", 0.2],
+  ["C.Sendiri + 0.4", "langkah", 0.25],
+  ["C.Sendiri + 1.1", "langkah", 0.25],
+  ["C.Datang + 0.4", "langkah", 0.28],
+  ["C.Datang + 1.1", "langkah", 0.28],
+  ["C.Terang + 0.4", "ding", 0.22]
+ ],
+ "musik": {"gaya": ["tender piano and strings instrumental", "72 BPM"], "awal": "melancholic flowing piano", "akhir": "strings swell, hopeful"}
+}

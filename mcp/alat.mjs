@@ -17,6 +17,7 @@ import {kesiapan} from './sehat.mjs';
 import {migrasiConfig} from './skema.mjs';
 import * as W from './webhook.mjs';
 import * as Tpl from '../lib/templat.mjs';
+import * as Gaya from '../lib/gaya.mjs';
 import {kolam} from '../lib/kolam.mjs';
 import * as EL from '../lib/el.mjs';
 import {vo as buatVo, rencanaVo, segarVo} from '../lib/vo.mjs';
@@ -29,6 +30,8 @@ const PANDUAN = readFileSync(path.join(path.dirname(fileURLToPath(import.meta.ur
 
 const INSTRUKSI = `Motion MCP merender komposisi HTML menjadi video MP4 dengan voice-over, SFX, musik, dan kapsi.
 Panggil \`panduan\` sekali sebelum membuat video pertama: isinya kontrak komposisi dan skema config.
+GAYA: ada pustaka gaya visual siap pakai. Panggil \`daftar_gaya\`; bila pengguna menyebut gaya, pakai itu; bila tidak, pilihkan
+gaya yang paling cocok dengan topik/ceritanya, sebut alasannya dan 1-2 alternatif, lalu \`pakai_gaya\`.
 VO: bila pengguna punya kunci API ElevenLabs, simpan sekali dengan \`kunci_elevenlabs\` lalu \`buat_vo\` membuat semua baris
 di server. Tanpa kunci: buat VO per baris dengan connector ElevenLabs (creative_generate_speech, bahasa id), lalu kirim
 URL-nya ke \`unggah_vo\` (banyak baris sekaligus) atau \`unggah\` jenis "vo". Render berjalan di antrean: panggil \`render\`, lalu poll \`status_render\`.`;
@@ -114,7 +117,8 @@ export function buatServer(uid) {
   const Proyek = z.string().describe('id proyek dari buat_proyek / daftar_proyek');
 
   alat('panduan', 'Kontrak komposisi HTML, alur kerja dengan connector ElevenLabs, dan skema config. Baca sebelum membuat video pertama.',
-    {}, async () => teks(PANDUAN), {readOnlyHint: true});
+    {gaya: z.string().max(40).optional().describe('nama gaya dari daftar_gaya: kembalikan panduan gaya itu saja')},
+    async ({gaya}) => teks(gaya ? Gaya.panduan(gaya) : PANDUAN), {readOnlyHint: true});
 
   alat('buat_proyek', 'Buat proyek video baru. Mengembalikan id proyek.',
     {nama: z.string().min(1).max(80).describe('nama video, misal "Iklan Promo Ramadan 9x16"')},
@@ -360,6 +364,7 @@ export function buatServer(uid) {
       for (const f of g) if (!existsSync(Pr.jalurAman(p.src, f))) throw new Error(`gambar sampul "${f}" tidak ada di src`);
     }
     Pr.tulisAtomik(path.join(p.dir, 'config.json'), JSON.stringify(j, null, 1));
+    Gaya.tulisNaskah(p.src, j.vo);   // kapsi gaya mengikuti naskah config, juga di `cuplik` sebelum render
     Pr.sentuh(p);
     const ada = new Set(Pr.asetAda(p).vo);
     const belumVo = j.vo.filter((l) => !ada.has(`vo-${String(l.no).padStart(2, '0')}.mp3`)).map((l) => l.no);
@@ -391,6 +396,27 @@ export function buatServer(uid) {
       Pr.hapus(uid, meta.id);
       throw e;
     }
+  });
+
+  alat('daftar_gaya', 'Pustaka GAYA VISUAL siap pakai (infografis, papan tulis kapur, stickman, isometrik, siluet horor, bedah '
+    + 'produk, dll.). Panggil ini setiap kali pengguna ingin membuat video. Kalau pengguna menyebut gaya, pakai itu. Kalau tidak, '
+    + 'cocokkan topik/cerita dan nadanya dengan `cocok`/`hindari`/`topik`, lalu usulkan SATU gaya utama + 1-2 alternatif dengan alasan singkat.',
+  {}, async () => teks(Gaya.daftar()), {readOnlyHint: true});
+
+  alat('pakai_gaya', 'Buat proyek baru dari satu gaya: mesin gambar, adegan contoh, dan config tervalidasi, sekaligus mengembalikan '
+    + 'PANDUAN gaya itu. Isinya CONTOH: tulis ulang naskah (simpan_config) dan adegan (tulis_berkas adegan.js) sesuai topik '
+    + 'pengguna, cek dengan cuplik, buat VO, lalu render.',
+  {gaya: z.string().max(40), nama: z.string().min(1).max(80)},
+  async ({gaya, nama}) => {
+    const src = Gaya.berkasSrc(gaya);
+    const config = Gaya.configMcp(gaya), panduan = Gaya.panduan(gaya);
+    const meta = Pr.buat(uid, nama);
+    const p = Pr.buka(uid, meta.id);
+    try {
+      for (const [rel, isi] of src) Pr.tulisSrc(p, rel, isi);
+      const h = simpanConfig(p, config);
+      return teks(`${JSON.stringify({proyek: meta.id, gaya, berkas: src.map(([f]) => f).filter((f) => !f.startsWith('font/')), ...h}, null, 1)}\n\n${panduan}`);
+    } catch (e) { Pr.hapus(uid, meta.id); throw e; }
   });
 
   /* Bahasa/angle lain (P8-12): komposisi asli + SFX + musik ikut, VO tidak. Durasi scene menyesuaikan

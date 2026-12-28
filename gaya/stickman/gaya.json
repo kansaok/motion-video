@@ -1,0 +1,49 @@
+{
+ "judul": "Stickman",
+ "deskripsi": "Tokoh lidi berhoodie oranye yang berakting di ruangan ilustrasi, bar sinema, potongan rumah.",
+ "cocok": "cerita \"bagaimana jika\", kebiasaan uang, akibat pilihan kecil, sains sehari-hari yang diceritakan",
+ "hindari": "demo produk detail, materi rumus",
+ "topik": ["bagaimana jika", "cerita", "uang", "kebiasaan", "sebab akibat"],
+ "font": ["inter"],
+ "kapsi": {"baris": 24, "maks": 2},
+ "scene": [
+  ["Luar", 6],
+  ["Celengan", 7],
+  ["Lagi", 5],
+  ["Tumpukan", 6.5],
+  ["Teman", 5],
+  ["Setahun", 7],
+  ["Pecah", 8.5]
+ ],
+ "vo": [
+  ["Luar", "Gajimu kecil, jadi tak bisa menabung."],
+  ["Luar", "Padahal tiap sore kamu beli minuman manis."],
+  ["Celengan", "Dua puluh ribu rupiah, tidak terasa mahal."],
+  ["Celengan", "Suatu hari, uang itu kamu masukkan ke celengan."],
+  ["Lagi", "Rasanya cuma kehilangan satu minuman."],
+  ["Lagi", "Besoknya, kamu melakukannya lagi."],
+  ["Tumpukan", "Satu minggu, seratus empat puluh ribu rupiah."],
+  ["Tumpukan", "Satu bulan, enam ratus ribu rupiah."],
+  ["Teman", "Celengannya terasa makin berat."],
+  ["Teman", "Temanmu masih beli minuman tiap hari."],
+  ["Setahun", "Satu tahun, tujuh juta tiga ratus ribu rupiah."],
+  ["Setahun", "Uang itu datang dari kebiasaan tak terasa."],
+  ["Pecah", "Celengan kamu belah, tumpukannya bikin tertegun."],
+  ["Pecah", "Ternyata kamu tidak butuh gaji lebih besar."],
+  ["Pecah", "Kamu hanya butuh kebiasaan kecil setiap hari."]
+ ],
+ "sfx": {"udara": "whoosh-lembut", "pop": "pop-thick", "pukul": "impact-hit", "stempel": "stamp-thud", "koin": "coin-rupiah", "langkah": "step"},
+ "cue": [
+  ["C.Luar + 0.1", "udara", 0.3],
+  ["P[4] + 1.6", "koin", 0.3],
+  ["P[6] + 0.8", "pop", 0.25],
+  ["C.Tumpukan + 0.15", "udara", 0.25],
+  ["P[7] + 0.9", "koin", 0.25],
+  ["P[10] + 0.4", "langkah", 0.25],
+  ["P[11] + 0.8", "pukul", 0.4],
+  ["P[12] + 2", "stempel", 0.35],
+  ["P[13] + 0.9", "koin", 0.3],
+  ["C.Pecah + 4", "pop", 0.2]
+ ],
+ "musik": {"gaya": ["cinematic story instrumental", "96 BPM", "muted piano ostinato and light percussion"], "awal": "intriguing pulse", "akhir": "hopeful build"}
+}

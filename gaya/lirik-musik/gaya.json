@@ -1,0 +1,34 @@
+{
+ "judul": "Lirik Editor Kode",
+ "deskripsi": "Lirik diketik sebagai baris kode berwarna di langit berbintang, kamera mengikuti kursor.",
+ "cocok": "lirik lagu, puisi, kutipan pendek, konten programmer dan nada puitis-teknis",
+ "hindari": "penjelasan panjang, jualan produk fisik",
+ "topik": ["lirik", "lagu", "puisi", "programmer", "kutipan"],
+ "font": ["mono", "inter"],
+ "skrip": ["mesin.js", "adegan.js", "editor.js"],
+ "scene": [
+  ["Bait", 6],
+  ["Reff", 6],
+  ["Akhir", 6]
+ ],
+ "vo": [
+  ["Bait", "Pagi buka jendela."],
+  ["Bait", "Aku tulis nama hari ini."],
+  ["Reff", "Jika hujan, aku tunggu."],
+  ["Reff", "Kita jalan pulang."],
+  ["Akhir", "Selama ada, itu cukup."],
+  ["Akhir", "Kembali ke rumah."]
+ ],
+ "tata": {"jeda": 0.5, "ekorBiasa": 2},
+ "sfx": {"ketik": "typing", "tik": "tick-single", "ding": "chime-soft"},
+ "cue": [
+  ["P[1]", "ketik", 0.18],
+  ["P[2]", "ketik", 0.18],
+  ["P[3]", "ketik", 0.18],
+  ["P[4]", "ketik", 0.18],
+  ["P[5]", "ketik", 0.18],
+  ["P[6]", "ketik", 0.18],
+  ["E[6] + 0.1", "ding", 0.22]
+ ],
+ "musik": {"gaya": ["dreamy lo-fi instrumental", "84 BPM", "warm keys and vinyl texture"], "awal": "soft beat already playing", "akhir": "wider pads", "lufs": -14}
+}

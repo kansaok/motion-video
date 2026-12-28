@@ -1,0 +1,38 @@
+{
+ "judul": "Papercraft",
+ "deskripsi": "Potongan kertas 2D dengan bayangan, tokoh anak kertas, transisi kertas sobek.",
+ "cocok": "tips rumah tangga, kebiasaan sehat ringan, cerita masalah-solusi yang ramah, produk rumah dengan foto cutout",
+ "hindari": "topik mewah/teknis, horor, data padat",
+ "topik": ["rumah tangga", "kebiasaan", "keluarga", "produk rumah", "tips ringan"],
+ "font": ["poppins"],
+ "skrip": ["mesin.js", "produk.js", "adegan.js"],
+ "kapsi": {"baris": 24, "maks": 2},
+ "scene": [
+  ["Hook", 4],
+  ["Sebab", 8.5],
+  ["Solusi", 4.5],
+  ["Demo", 4.5],
+  ["Tutup", 5]
+ ],
+ "vo": [
+  ["Hook", "Gue kira badan gue gampang capek karena kurang tidur."],
+  ["Sebab", "Ternyata seharian gue cuma minum dua gelas air, padahal kerja di depan laptop dari pagi."],
+  ["Sebab", "Akibatnya gampang pusing, susah fokus, dan kulit jadi kering."],
+  ["Solusi", "Solusinya gampang, taruh botol minum di meja biar kelihatan terus."],
+  ["Demo", "Tiap habis satu gelas, isi lagi, sehari bisa delapan gelas tanpa terasa."],
+  ["Tutup", "Seminggu gini terus, badan terasa lebih enteng, dan lo bisa coba juga mulai besok."]
+ ],
+ "sfx": {"sobek": "paper-tear-short", "kertas": "paper-rustle", "pop": "pop-soft", "ding": "jadi-ding"},
+ "cue": [
+  ["C.Sebab - 0.15", "sobek", 0.2],
+  ["C.Solusi - 0.15", "sobek", 0.2],
+  ["C.Demo - 0.15", "sobek", 0.2],
+  ["C.Tutup - 0.15", "sobek", 0.2],
+  ["C.Hook + 0.1", "kertas", 0.25],
+  ["P[3] + 0.6", "pop", 0.25],
+  ["P[3] + 1.4", "pop", 0.25, 2],
+  ["P[4] + 1", "pop", 0.25, 3],
+  ["P[6] + 2.4", "ding", 0.2]
+ ],
+ "musik": {"gaya": ["playful acoustic instrumental", "ukulele and glockenspiel", "104 BPM"], "awal": "curious and light", "akhir": "cheerful"}
+}

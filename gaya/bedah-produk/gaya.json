@@ -1,0 +1,38 @@
+{
+ "judul": "Bedah Produk",
+ "deskripsi": "Satu dunia dengan kamera zoom menembus produk sampai detail mekanismenya, label pil kuning.",
+ "cocok": "cara kerja produk, kenapa mahal/awet, membongkar isi, membuktikan mekanisme satu benda",
+ "hindari": "jasa tanpa benda, cerita personal",
+ "topik": ["cara kerja", "produk", "bongkar", "material", "teknologi"],
+ "font": ["inter", "mono"],
+ "kapsi": {"baris": 22, "maks": 2},
+ "scene": [
+  ["Kira", 4],
+  ["Potong", 4],
+  ["Lapisan", 5],
+  ["Mekanisme", 4],
+  ["Hasil", 4],
+  ["Tutup", 4.5]
+ ],
+ "vo": [
+  ["Kira", "Gue kira botol baja itu cuma botol biasa yang dicat."],
+  ["Potong", "Sampai gue potong satu, ternyata dindingnya dobel."],
+  ["Lapisan", "Lapisan luar baja, lapisan dalam juga baja, tengahnya vakum."],
+  ["Mekanisme", "Vakum itu yang bikin panas nggak bisa kabur keluar."],
+  ["Hasil", "Makanya air dingin tetap dingin, seharian penuh."],
+  ["Tutup", "Jadi bukan catnya yang mahal, tapi vakumnya."]
+ ],
+ "sfx": {"zum": "whoosh-lembut", "pop": "pop-thick", "klak": "latch-click", "ding": "jadi-ding"},
+ "cue": [
+  ["C.Potong + 0.1", "zum", 0.22],
+  ["C.Lapisan + 0.1", "zum", 0.22],
+  ["C.Hasil + 0.05", "zum", 0.22],
+  ["P[2] + 0.5", "klak", 0.35],
+  ["P[2] + 2.2", "pop", 0.25],
+  ["P[3] + 2.6", "pop", 0.25, 2],
+  ["P[4] + 1.2", "pop", 0.25],
+  ["P[5] + 1", "pop", 0.25],
+  ["C.Tutup + 0.1", "ding", 0.2]
+ ],
+ "musik": {"gaya": ["curious minimal electronic instrumental", "100 BPM", "pizzicato and soft synth bass"], "awal": "investigative groove", "akhir": "satisfying reveal"}
+}

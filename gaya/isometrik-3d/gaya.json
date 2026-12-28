@@ -1,0 +1,34 @@
+{
+ "judul": "Isometrik 3D",
+ "deskripsi": "Diorama isometrik cara kerja benda: X-Ray di tempat, zoom ekstrem ke dalam, partikel mengalir.",
+ "cocok": "cara kerja mesin dan benda sehari-hari, sains populer, proses pabrik, infrastruktur",
+ "hindari": "cerita emosional, kutipan",
+ "topik": ["cara kerja", "mesin", "sains", "teknologi", "benda"],
+ "font": ["inter"],
+ "bersama": ["dasar.js"],
+ "kapsi": {"baris": 22, "maks": 2},
+ "scene": [
+  ["Tanya", 4],
+  ["XRay", 4.5],
+  ["Alir", 5],
+  ["Kompresor", 5],
+  ["Hasil", 5]
+ ],
+ "vo": [
+  ["Tanya", "Kulkas itu sebenarnya tidak bikin dingin."],
+  ["XRay", "Kalau dindingnya kita buka, isinya cuma udara dan makanan."],
+  ["Alir", "Panas dari dalam diserap, lalu diangkut lewat pipa."],
+  ["Kompresor", "Kompresor di bawah memompanya, terus-menerus."],
+  ["Hasil", "Panasnya dibuang ke dapur. Jadi dingin itu, panas yang dipindahkan."]
+ ],
+ "sfx": {"zum": "whoosh-lembut", "pop": "pop-thick", "klak": "latch-click"},
+ "cue": [
+  ["C.XRay + 0.05", "klak", 0.3],
+  ["C.XRay + 0.9", "pop", 0.25],
+  ["C.Alir + 0.1", "zum", 0.2],
+  ["C.Kompresor + 0.05", "zum", 0.25],
+  ["C.Kompresor + 0.8", "pop", 0.25],
+  ["C.Hasil + 0.05", "zum", 0.22]
+ ],
+ "musik": {"gaya": ["curious tech instrumental", "plucked synth and soft beat", "102 BPM"], "awal": "inquisitive groove", "akhir": "satisfying resolution"}
+}

@@ -21,6 +21,9 @@ membacanya saat halaman dimuat.
 | `OM_SCENES` di HTML | `dur` tiap scene sesudah VO ditempatkan | `motion apply` / `render` MCP |
 | `src/timing.js` | `window.VO_TIMING` dan `window.OM_CUES` | sama, dari timeline yang juga dipakai mixer |
 
+Proyek dari pustaka gaya juga punya `src/naskah.js` (`window.NASKAH`, teks tiap baris VO). Mesin memperbaruinya dari config
+hanya bila berkas itu sudah ada; komposisi lain tidak terpengaruh.
+
 `timing.js`:
 
 ```js

@@ -60,6 +60,7 @@ seluruh permintaannya, bukan sekadar "berkasnya ada".
 | `lib/ff.mjs` | pembungkus ffmpeg/ffprobe: `durasi`, `volume`, `lufs`, `puncakSejati` |
 | `lib/el.mjs` | klien ElevenLabs: TTS, SFX, musik, STT, kuota; golongan galat dan percobaan ulang |
 | `lib/templat.mjs`, `templat/` | pustaka templat: daftar, salin ke folder (CLI), berkas + config untuk `pakai_templat` (MCP) |
+| `lib/gaya.mjs`, `gaya/` | pustaka 18 gaya visual: daftar, panduan, pasang (CLI), berkas + config untuk `pakai_gaya` (MCP), `naskah.js` |
 | `lib/kering.mjs` | `--kering`: perkiraan durasi VO (kalibrasi proyek / `suara.kps` / bawaan), rencana, cue, biaya tanpa ElevenLabs |
 | `lib/doktor.mjs` | `motion doctor`: cek prasyarat mesin (Node, ffmpeg, Playwright/Chromium, `.env`, disk/tmpfs, ElevenLabs) |
 | `lib/kolam.mjs` | kolam kerja + perintis + semafor untuk generate ElevenLabs bersamaan (P8-04) |

@@ -1,0 +1,31 @@
+{
+ "judul": "Metafora Visual",
+ "deskripsi": "Latar hitam, garis putih tipis, bola cahaya, satu aksen emas; satu metafora benda per kalimat.",
+ "cocok": "motivasi tenang, refleksi, psikologi, pengembangan diri, kutipan makna hidup",
+ "hindari": "tutorial teknis, jualan langsung, konten anak",
+ "topik": ["motivasi", "refleksi", "mindset", "psikologi", "kutipan"],
+ "font": ["inter"],
+ "bersama": ["dasar.js"],
+ "kapsi": {"baris": 28, "maks": 2},
+ "scene": [
+  ["Beban", 5],
+  ["Tali", 5],
+  ["Lepas", 4],
+  ["Ringan", 4.5],
+  ["Jalan", 5.5]
+ ],
+ "vo": [
+  ["Beban", "Kamu bukan malas. Kamu cuma membawa terlalu banyak."],
+  ["Tali", "Setiap urusan yang belum selesai, menarikmu ke arah yang berbeda."],
+  ["Lepas", "Coba lepaskan satu saja hari ini."],
+  ["Ringan", "Rasanya aneh, tapi kamu mulai bisa bergerak lagi."],
+  ["Jalan", "Satu langkah kecil, lalu jalan di depan mulai terlihat."]
+ ],
+ "sfx": {"tarik": "whoosh-lembut", "lepas": "whoosh-soft", "ding": "chime-soft"},
+ "cue": [
+  ["C.Tali + 0.1", "tarik", 0.22],
+  ["P[3] + 0.6", "lepas", 0.28],
+  ["C.Jalan + 0.4", "ding", 0.2]
+ ],
+ "musik": {"gaya": ["cinematic ambient instrumental", "warm piano and evolving pads", "70 BPM"], "awal": "steady piano motif, present and warm", "akhir": "pads open up, hopeful"}
+}

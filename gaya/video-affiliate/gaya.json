@@ -1,0 +1,36 @@
+{
+ "judul": "Video Affiliate",
+ "deskripsi": "Presenter kartun bercerita di samping produk, header judul, meter, tag, dan zoom ke produk.",
+ "cocok": "jualan affiliate/keranjang kuning, ulasan produk harian dengan foto produk, sebelum-sesudah memakai produk",
+ "hindari": "topik tanpa produk, horor",
+ "topik": ["affiliate", "ulasan produk", "keranjang kuning", "jualan", "racun belanja"],
+ "font": ["inter", "mono"],
+ "kapsi": {"baris": 20, "maks": 2},
+ "scene": [
+  ["Dulu", 4],
+  ["Masalah", 4],
+  ["Ketemu", 5],
+  ["Kenapa", 7.5],
+  ["Tanya", 4.5]
+ ],
+ "vo": [
+  ["Dulu", "Gue dulu bawa botol plastik, sehari bisa habis tiga botol."],
+  ["Masalah", "Sampahnya numpuk, dompet juga ikut tipis tiap minggu."],
+  ["Ketemu", "Terus gue ketemu botol baja ini, sekali beli buat bertahun-tahun."],
+  ["Kenapa", "Dindingnya dobel, jadi air dingin tetap dingin seharian."],
+  ["Kenapa", "Tutupnya rapat, dilempar ke tas pun nggak bocor."],
+  ["Tanya", "Lo tim botol sekali pakai, atau tim botol baja?"]
+ ],
+ "sfx": {"sapu": "sapu", "pop": "pop-thick", "ketik": "typing", "ding": "jadi-ding"},
+ "cue": [
+  ["C.Masalah", "sapu", 0.16],
+  ["C.Ketemu", "sapu", 0.16],
+  ["C.Tanya", "sapu", 0.16],
+  ["P[2] + 2", "pop", 0.25],
+  ["P[3] + 1", "ding", 0.22],
+  ["P[3] + 1.6", "pop", 0.22, 2],
+  ["P[5] + 0.6", "pop", 0.25],
+  ["P[6] + 0.3", "ketik", 0.25]
+ ],
+ "musik": {"gaya": ["friendly upbeat pop instrumental", "112 BPM", "claps and guitar plucks"], "awal": "casual groove", "akhir": "brighter and positive"}
+}

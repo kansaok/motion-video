@@ -19,6 +19,10 @@ render bisa bernilai `dibatalkan`.
 
 ### Ditambahkan
 
+- Pustaka gaya `gaya/` (18 gaya visual dari skill BI1MP): `motion init --gaya=<nama>` dan alat MCP
+  `daftar_gaya`/`pakai_gaya`; `panduan` menerima `gaya`. Aditif, `VERSI_SKEMA` tetap.
+- Server statis render melayani folder yang induknya symlink (macOS `/var`); dulu semua berkas ditolak 403 dan render
+  menunggu tanpa akhir. Akar yang berupa symlink tetap ditolak.
 - Satu video, banyak bahasa (P8-12): `motion salin --ke= --bahasa= --suara=` dan alat MCP `salin_proyek`.
   Komposisi versi `.asli`, SFX, dan musik ikut; VO tidak; naskah diganti per baris, durasi scene
   menyesuaikan VO baru.

@@ -1,0 +1,39 @@
+{
+ "judul": "Jurnal Kinetik",
+ "deskripsi": "Halaman jurnal di kertas ber-grid: judul tebal dengan sorotan hijau, kartu, HP, checklist, avatar.",
+ "cocok": "perjalanan belajar, build in public, pengalaman orang pertama, tutorial ringan, cerita kreator",
+ "hindari": "horor, klaim produk berat, cerita anak",
+ "topik": ["belajar", "jurnal", "kreator", "build in public", "tutorial"],
+ "font": ["inter", "mono"],
+ "skrip": ["adegan.js", "mesin.js"],
+ "kapsi": {"baris": 26, "maks": 2},
+ "scene": [
+  ["Buka", 3.5],
+  ["Dulu", 4.5],
+  ["Balik", 3],
+  ["Langkah", 5.5],
+  ["Coba", 4.5],
+  ["Ajak", 4]
+ ],
+ "vo": [
+  ["Buka", "Jadi gini, ini video pertamaku."],
+  ["Dulu", "Dulu kupikir harus punya kamera mahal, editan juga pasti ribet."],
+  ["Balik", "Ternyata cukup HP."],
+  ["Langkah", "Cuma tiga langkah: rekam sepuluh detik, potong yang jelek, lalu posting."],
+  ["Coba", "Aku coba sepuluh detik dulu, dan ternyata jadi."],
+  ["Ajak", "Kamu juga bisa mulai hari ini."]
+ ],
+ "sfx": {"pop": "pop-soft", "ketik": "typing", "sapu": "whoosh-lembut", "cek": "ding-check"},
+ "cue": [
+  ["C.Buka + 0.1", "pop", 0.25],
+  ["P[2] + 1.2", "pop", 0.25],
+  ["P[2] + 2.4", "pop", 0.25, 2],
+  ["C.Balik", "sapu", 0.25],
+  ["P[4] + 1", "cek", 0.2],
+  ["P[4] + 2.2", "cek", 0.2, 2],
+  ["P[4] + 3.4", "cek", 0.2, 4],
+  ["C.Coba + 0.4", "ketik", 0.25],
+  ["C.Ajak + 0.2", "pop", 0.25]
+ ],
+ "musik": {"gaya": ["warm lo-fi hip hop instrumental", "90 BPM", "mellow keys"], "awal": "relaxed groove from the first beat", "akhir": "uplifting"}
+}

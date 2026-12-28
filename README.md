@@ -106,6 +106,17 @@ export default {
 
 Urutan pakai: ganti naskah dan `isi.js`, `motion plan --kering` (durasi dan biaya tanpa kredit), `motion shot` untuk melihat tata letak, lalu `motion all`. Merek contoh "Lapakita" fiktif.
 
+## Gaya: pustaka gaya visual
+
+`motion init --gaya` mendaftar 18 gaya di `gaya/`, dan `motion init --gaya=<nama> <folder>` memasang satu. Lewat MCP: `daftar_gaya` dan `pakai_gaya`; Claude memilihkan menurut topik, pengguna boleh menyebut gaya sendiri. Beda dengan templat: templat mengganti teks saja, gaya menulis ulang adegannya.
+
+- `gaya/<nama>/gaya.json`: bahan pemilihan (`cocok`, `hindari`, `topik`), scene dan naskah contoh, SFX, cue, musik. Config CLI dan MCP dibuat dari data yang sama (`lib/gaya.mjs`).
+- `gaya/<nama>/src/mesin.js` perabot gambar, `src/adegan.js` isi per video, `PANDUAN.md` aturan gayanya.
+- `gaya/_bersama/`: host kontrak v2 (`Video.html`), `waktu.js` (detik kata dari `timing.js` + `naskah.js`), `dasar.js` dan `tokoh.js` (primitif SVG), font lokal, aturan bersama.
+- `src/naskah.js` ditulis mesin dari `vo` di config (saat `simpan_config` dan render); jangan disunting.
+
+Sumbernya skill video BI1MP. Lisensinya tidak mengizinkan berkasnya diunggah ke repo publik.
+
 ## SFX: cek stok dulu, generate belakangan
 
 `sfx-stok/` menyimpan semua bunyi yang pernah dibuat (motion-engine + rama-animation), tanpa duplikat, lengkap dengan `katalog.json` / `KATALOG.md`: prompt asli, kategori, **cocok untuk apa**, dan proyek yang memakainya. Urutan kerja tiap butuh SFX:

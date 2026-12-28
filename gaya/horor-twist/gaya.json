@@ -1,0 +1,37 @@
+{
+ "judul": "Horor Twist",
+ "deskripsi": "Urban legend orang pertama 2D flat: set pos, makam, kamar; bukti buku, foto, nisan; twist di akhir.",
+ "cocok": "cerita horor atau misteri dengan bukti dan twist, urban legend, pengalaman kerja malam",
+ "hindari": "edukasi anak, jualan",
+ "topik": ["horor", "urban legend", "twist", "misteri", "cerita malam"],
+ "font": ["inter"],
+ "bersama": ["dasar.js", "tokoh.js"],
+ "kapsi": {"baris": 18, "maks": 2},
+ "tata": {"jeda": 0.55, "ekorBiasa": 1.1},
+ "scene": [
+  ["Jaga", 5],
+  ["Tamu", 5.5],
+  ["Buku", 5.5],
+  ["Foto", 5.5],
+  ["Twist", 5.5],
+  ["Pagi", 5.5]
+ ],
+ "vo": [
+  ["Jaga", "Malam pertama gue jaga makam desa. Jam dua kurang sepuluh."],
+  ["Tamu", "Ada bapak tua datang, minta namanya ditulis di buku tamu."],
+  ["Buku", "Pas gue buka bukunya, nama itu sudah ada. Tiap malam, di jam yang sama."],
+  ["Foto", "Di kamar jaga ada fotonya. Wafat tahun seribu sembilan ratus sembilan puluh delapan."],
+  ["Twist", "Gue lari ke gerbang. Ada nisan baru. Dia senyum, terus bilang, giliranmu."],
+  ["Pagi", "Paginya warga bilang, pos itu sudah lama tidak ada penjaganya."]
+ ],
+ "sfx": {"dengung": "drone-gelap", "buku": "page-flip", "jantung": "heartbeat", "jatuh": "sub-drop", "angin": "whoosh-dark"},
+ "cue": [
+  ["C.Jaga + 0.05", "dengung", 0.3],
+  ["C.Tamu + 0.3", "angin", 0.22],
+  ["C.Buku + 0.2", "buku", 0.35],
+  ["P[4] + 0.6", "jantung", 0.35],
+  ["C.Twist + 0.2", "jatuh", 0.45],
+  ["C.Pagi + 0.1", "angin", 0.18]
+ ],
+ "musik": {"gaya": ["dark suspense instrumental", "deep drone and bowed strings", "64 BPM"], "awal": "constant uneasy drone", "akhir": "rising tension then cold resolve", "lufs": -21}
+}

@@ -1,0 +1,45 @@
+{
+ "judul": "Bedah Tubuh",
+ "deskripsi": "Ilustrasi flat 7 babak: tokoh kakek/nenek di rumah, zoom masuk tubuh, organ berwajah, produk.",
+ "cocok": "herbal/suplemen/perawatan tubuh, edukasi fungsi organ, produk untuk orang tua dengan bahasa aman",
+ "hindari": "klaim menyembuhkan penyakit, topik non-kesehatan",
+ "topik": ["kesehatan", "suplemen", "herbal", "organ", "orang tua"],
+ "font": ["poppins"],
+ "kapsi": {"baris": 16, "maks": 2},
+ "scene": [
+  ["Hook", 4.5],
+  ["Sebab", 4.5],
+  ["Dalam", 5],
+  ["Organ", 4.5],
+  ["Produk", 5],
+  ["Cara", 4],
+  ["CTA", 4]
+ ],
+ "vo": [
+  ["Hook", "Stop dulu! Bapak ibu yang tiap hari di rumah aja, dengerin ini."],
+  ["Sebab", "Matahari pagi jarang kena, karena kegiatannya kebanyakan di dalam rumah."],
+  ["Dalam", "Di dalam tubuh, vitamin D membantu penyerapan kalsium dari makanan."],
+  ["Organ", "Kalsiumnya dipakai untuk membantu menjaga tulang dan gigi."],
+  ["Produk", "Makanya ada produk ini, empat kandungan dalam satu kapsul lunak."],
+  ["Cara", "Minumnya satu kapsul sesudah makan, ikuti label kemasan."],
+  ["CTA", "Buat bapak ibu di rumah, cek keranjang di bawah ya."]
+ ],
+ "sfx": {"whoosh": "whoosh-lembut", "pop": "pop-thick", "stempel": "stamp-thud", "ding": "jadi-ding"},
+ "cue": [
+  ["C.Hook + 0.1", "stempel", 0.35],
+  ["C.Sebab", "whoosh", 0.22],
+  ["C.Dalam", "whoosh", 0.22],
+  ["C.Organ", "whoosh", 0.22],
+  ["C.Produk", "whoosh", 0.22],
+  ["C.Cara", "whoosh", 0.22],
+  ["C.CTA", "whoosh", 0.22],
+  ["P[2] + 0.2", "pop", 0.25],
+  ["P[4] + 2", "pop", 0.25],
+  ["P[4] + 2.8", "pop", 0.25, 2],
+  ["C.Produk + 0.9", "pop", 0.22],
+  ["C.Produk + 1.2", "pop", 0.22, 2],
+  ["C.Produk + 1.5", "pop", 0.22, 4],
+  ["C.CTA + 0.9", "ding", 0.22]
+ ],
+ "musik": {"gaya": ["cheerful light instrumental", "marimba and clarinet", "106 BPM"], "awal": "playful", "akhir": "warm and hopeful"}
+}

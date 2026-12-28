@@ -1,0 +1,32 @@
+{
+ "judul": "Cerita 3D",
+ "deskripsi": "Tokoh kapsul bergaya 3D (2,5D) di rumah Indonesia, kapsi satu kata, infografis di tengah, punchline.",
+ "cocok": "cerita pendek lucu atau hangat, kebiasaan uang, keluarga, moral cerita dengan punchline",
+ "hindari": "data padat, materi teknis panjang",
+ "topik": ["cerita", "keluarga", "lucu", "kebiasaan", "menabung"],
+ "font": ["anak"],
+ "bersama": ["dasar.js"],
+ "scene": [
+  ["Mau", 4.5],
+  ["Koin", 4.5],
+  ["Hitung", 5.5],
+  ["Pecah", 4],
+  ["Punch", 4.5]
+ ],
+ "vo": [
+  ["Mau", "Pukki mau beli robot. Tapi uangnya tidak ada."],
+  ["Koin", "Jadi tiap hari, ia masukkan seribu."],
+  ["Hitung", "Kelihatannya kecil. Tapi setahun, jadi tiga ratus enam puluh lima ribu."],
+  ["Pecah", "Pukki sampai kaget sendiri."],
+  ["Punch", "Ternyata, robot itu mulai dari receh."]
+ ],
+ "sfx": {"koin": "coin-rupiah", "pop": "pop-thick", "pecah": "impact-hit", "naik": "hitung-naik", "ding": "jadi-ding"},
+ "cue": [
+  ["P[2] + 1.6", "koin", 0.35],
+  ["C.Hitung + 0.2", "pop", 0.25],
+  ["P[3] + 1.6", "naik", 0.25],
+  ["C.Pecah + 0.35", "pecah", 0.4],
+  ["P[5] + 1.4", "ding", 0.25]
+ ],
+ "musik": {"gaya": ["warm playful orchestral instrumental", "pizzicato, woodwinds", "96 BPM"], "awal": "gentle bouncing theme", "akhir": "triumphant and warm"}
+}

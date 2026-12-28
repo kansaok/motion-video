@@ -1,0 +1,34 @@
+{
+ "judul": "Metafora Diagram",
+ "deskripsi": "Diagram hitam-putih tipografi mono: batang, kata tercoret, grid, kurva, kurung.",
+ "cocok": "mindset yang tegas, disiplin, produktivitas, prinsip bisnis, perbandingan ide abstrak",
+ "hindari": "cerita bertokoh, produk fisik, konten anak",
+ "topik": ["disiplin", "produktivitas", "prinsip", "mindset", "strategi"],
+ "font": ["mono"],
+ "bersama": ["dasar.js"],
+ "kapsi": {"baris": 30, "maks": 2},
+ "scene": [
+  ["Batang", 4.5],
+  ["Coret", 4.5],
+  ["Grid", 4.5],
+  ["Kurva", 4.5],
+  ["Kurung", 4]
+ ],
+ "vo": [
+  ["Batang", "Rencanamu banyak, yang dikerjakan sedikit."],
+  ["Coret", "Bukan motivasi yang kurang, tapi sistem."],
+  ["Grid", "Satu kotak sehari, selama tiga puluh hari."],
+  ["Kurva", "Awalnya hampir tidak terlihat, lalu naik tajam."],
+  ["Kurung", "Jadi pilih satu hal, dan mulai hari ini."]
+ ],
+ "sfx": {"tik": "tick", "coret": "pensil-dinding", "klik": "btn-click"},
+ "cue": [
+  ["C.Batang + 0.1", "klik", 0.25],
+  ["P[2] + 0.7", "coret", 0.3],
+  ["C.Grid + 0.3", "tik", 0.22],
+  ["C.Grid + 0.9", "tik", 0.22],
+  ["C.Grid + 1.5", "tik", 0.22],
+  ["C.Kurung + 0.1", "klik", 0.28]
+ ],
+ "musik": {"gaya": ["minimal electronic pulse instrumental", "dry synth bass", "100 BPM"], "awal": "tight steady pulse", "akhir": "pulse with added percussion"}
+}

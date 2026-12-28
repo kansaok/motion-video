@@ -1,0 +1,48 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<!-- Host pustaka gaya (kontrak komposisi v2, docs/kontrak-komposisi-v2.md). Dibuat dari
+     gaya/_bersama/Video.html; SAMA untuk semua gaya. Yang disunting per video: src/adegan.js
+     (gambar + teks layar) dan naskah VO di config. Kalau menambah/menghapus scene, ubah
+     OM_SCENES di bawah, `sc` pada baris VO, dan grup adegannya. -->
+<script>window.OM_SCENES = '__SCENES__';</script>
+<script>window.GAYA = __GAYA__;</script>
+<script src="timing.js"></script>
+<script src="naskah.js"></script>
+<script src="waktu.js"></script>
+<style>
+__FONT__
+  html,body{margin:0;background:#000}
+  #stage{position:relative;width:1080px;height:1920px;overflow:hidden;transform-origin:0 0}
+  #stage svg{display:block}
+</style></head><body>
+<div id="stage" data-om-kontrak="2" data-om-exportable-video-with-duration-secs="__DETIK__"></div>
+<script>
+(() => {
+  const stage = document.getElementById('stage');
+  stage.setAttribute('data-om-exportable-video-with-duration-secs', CUES.duration.toFixed(2));
+  // Stage selalu muat di viewport; mesin render menurunkan deviceScaleFactor dari lebar kotaknya.
+  const pas = () => {
+    const k = Math.min(1, innerWidth / 1080, innerHeight / 1920);
+    stage.style.transform = k < 1 ? `scale(${k})` : '';
+  };
+  pas();
+  addEventListener('resize', pas);
+  /* Mesin gaya bekerja di 30 gambar/dtk (goyang stop-motion dan kamera dihitung per nomor frame),
+     jadi detik dibulatkan ke frame 30 fps berapa pun fps keluarannya. Galat di adegan.js ditulis di
+     layar: event DOM menelan galat, dan tanpa ini cuplikan hanya terlihat hitam tanpa sebab. */
+  let kini = 0;
+  window.gambar = (t) => {
+    kini = t;
+    try { window.renderFrame(Math.max(0, Math.floor(t * 30 + 1e-6))); } catch (e) {
+      stage.innerHTML = '<div style="padding:80px;color:#ff6b6b;background:#200;height:100%;font:32px monospace;white-space:pre-wrap"></div>';
+      stage.firstChild.textContent = `GALAT ADEGAN di ${t.toFixed(2)} dtk\n${e.stack || e}`;
+      console.error(e);
+    }
+  };
+  stage.addEventListener('data-om-seek-to-time-frame', (e) => window.gambar(e.detail.time));
+  // measure() memakai canvas: font harus selesai dimuat sebelum lebar teks dihitung.
+  Promise.all(__MUAT__.map((f) => document.fonts.load(f))).finally(() => window.gambar(kini));
+  addEventListener('load', () => window.gambar(kini));
+})();
+</script>
+__SKRIP__
+</body></html>

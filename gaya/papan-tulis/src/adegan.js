@@ -1,0 +1,10 @@
+/* adegan.js — tulis(x, y, teks, px, t0, T) menulis kapur; gores/panah/lingkar menggambar. Isi di y 200-1280. */
+const daun = (x, y, s, t0, T) => G(gores('M0 0 C60 -120 200 -140 280 -20 C200 80 60 90 0 0 M0 0 L240 -22', t0, T, {col: '#A9E08B', dur: 0.8}), {x, y, s});
+const ADEGAN = {
+  Judul: (T, u, g) => tulis(540, 420, 'FOTOSINTESIS', 130, g.start - 0.9, T, {dur: 1.4, col: KUNING}) + gores('M190 460 Q540 500 890 455', g.start + 0.5, T, {col: KUNING}) + daun(320, 860, 1.6, g.start - 0.4, T) + tulis(540, 1160, 'dapur di dalam daun', 86, kata('dapur', g.start + 1.4), T),
+  Bahan: (T, u, g) => { const a = kata('air', g.start + 0.5), b = kata('karbon', g.start + 1.3), c = kata('cahaya', g.start + 2.2);
+    return tulis(540, 320, 'Bahannya:', 100, g.start + 0.3, T) + [['1. Air', BIRU, a], ['2. Karbon dioksida', KAPUR, b], ['3. Cahaya matahari', KUNING, c]].map(([s, col, t], i) => tulis(170, 560 + i * 210, s, 100, t, T, {a: 'start', col})).join('') + gores('M860 470 C800 560 920 560 860 470', a + 0.3, T, {col: BIRU}); },
+  Rumus: (T, u, g) => tulis(540, 420, 'air + CO₂', 130, g.start + 0.3, T) + panah(540, 470, 540, 680, g.start + 1, T, KUNING) + tulis(760, 600, 'cahaya', 76, g.start + 1.2, T, {col: KUNING}) + tulis(540, 830, 'gula + oksigen', 130, kata('gula', g.start + 1.7), T, {col: '#A9E08B'}) + lingkar(700, 795, 230, 90, kata('oksigen', g.start + 2.6) + 0.3, T, MERAH),
+  Siklus: (T, u, g) => { const t = g.start + 0.3; return tulis(540, 380, 'pohon', 100, t, T, {col: '#A9E08B'}) + tulis(820, 960, 'oksigen', 96, t + 0.9, T, {col: BIRU}) + tulis(270, 960, 'kita', 100, t + 1.8, T) + panah(650, 430, 800, 830, t + 0.6, T) + panah(650, 1000, 400, 1000, t + 1.5, T) + panah(280, 830, 430, 430, t + 2.3, T) + tulis(540, 1200, 'saling memberi', 84, t + 2.8, T, {col: KUNING}); },
+  Ingat: (T, u, g) => tulis(540, 420, 'Ingat ya!', 130, g.start + 0.3, T, {col: KUNING}) + tulis(540, 680, 'air + CO₂ + cahaya', 100, g.start + 0.9, T) + tulis(540, 860, '= gula + oksigen', 100, g.start + 1.7, T, {col: '#A9E08B'}) + lingkar(540, 760, 420, 190, g.start + 2.6, T, MERAH),
+};

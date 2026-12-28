@@ -1,0 +1,39 @@
+{
+ "judul": "Buku Anak",
+ "deskripsi": "Buku cerita ceria: maskot Momo berbicara, berhitung satu-satu, kartu huruf, kuis, hadiah bintang.",
+ "cocok": "belajar anak usia dini, berhitung, huruf, warna, hewan, kebiasaan baik, lagu pendek anak",
+ "hindari": "topik dewasa, berita, jualan keras",
+ "topik": ["anak", "berhitung", "huruf", "paud", "belajar anak"],
+ "font": ["anak"],
+ "bersama": ["dasar.js"],
+ "kapsi": {"baris": 22, "maks": 2},
+ "scene": [
+  ["Sapa", 4.5],
+  ["Hitung", 5.5],
+  ["Huruf", 4.5],
+  ["Kuis", 6],
+  ["Hadiah", 4.5]
+ ],
+ "vo": [
+  ["Sapa", "Halo teman-teman! Belajar bareng Momo, yuk!"],
+  ["Hitung", "Ayo hitung apelnya. Satu... dua... tiga!"],
+  ["Huruf", "A, untuk apel. Merah dan manis!"],
+  ["Kuis", "Nah, yang mana angka dua? ... Ini dia, angka dua!"],
+  ["Hadiah", "Kamu hebat! Ini bintang untukmu!"]
+ ],
+ "tata": {"jeda": 0.5, "ekorBiasa": 1},
+ "sfx": {"pop": "bubble-pop", "ding": "success-ding", "bintang": "sparkle", "geser": "page-flip"},
+ "cue": [
+  ["C.Sapa + 0.1", "pop", 0.28],
+  ["C.Hitung", "geser", 0.22],
+  ["C.Huruf", "geser", 0.22],
+  ["C.Kuis", "geser", 0.22],
+  ["C.Hadiah", "geser", 0.22],
+  ["P[2] + 1.6", "pop", 0.28],
+  ["P[2] + 2.3", "pop", 0.28, 2],
+  ["P[2] + 3", "pop", 0.28, 4],
+  ["E[4] - 0.7", "ding", 0.25],
+  ["C.Hadiah + 0.4", "bintang", 0.28]
+ ],
+ "musik": {"gaya": ["happy children instrumental", "ukulele, glockenspiel and claps", "116 BPM"], "awal": "bouncy and friendly", "akhir": "celebration"}
+}

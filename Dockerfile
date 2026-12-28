@@ -18,6 +18,8 @@ COPY mcp ./mcp
 COPY sfx-stok ./sfx-stok
 # Templat komposisi untuk alat MCP daftar_templat/pakai_templat (P6-05).
 COPY templat ./templat
+# Pustaka gaya visual untuk daftar_gaya/pakai_gaya.
+COPY gaya ./gaya
 
 ENV NODE_ENV=production \
     PORT=8420 \

@@ -5,6 +5,19 @@ voice-over, SFX, musik, kapsi yang mengikuti suara, dan mix -14 LUFS / -1 dBTP.
 VO dibuat server dengan kunci ElevenLabs milik pengguna (`kunci_elevenlabs` + `buat_vo`), atau dengan
 connector ElevenLabs milik pengguna di Claude lalu URL audionya diunggah ke sini.
 
+## Gaya visual: mulai dari sini
+
+Ada 18 gaya siap pakai (infografis, papan tulis, stickman, isometrik, horor, bedah produk, buku anak, dan lain-lain).
+
+1. `daftar_gaya` mengembalikan `cocok`, `hindari`, dan `topik` tiap gaya.
+2. **Pengguna menyebut gaya** ("pakai papan tulis", "gaya stickman") → pakai gaya itu. Bila topiknya ada di `hindari`, katakan sekali
+   dan tawarkan yang lebih cocok, tetapi keputusan pengguna yang berlaku.
+   **Pengguna tidak menyebut gaya** → pilihkan satu dari topik, nada, dan tujuannya, sebut alasannya satu kalimat beserta 1-2
+   alternatif, lalu lanjutkan. Tunggu jawaban hanya bila pengguna meminta memilih sendiri.
+3. `pakai_gaya` `{gaya, nama}` membuat proyek dan mengembalikan panduan gaya itu (baca lagi: `panduan` `{gaya}`).
+4. Tulis ulang naskah (`simpan_config`), daftar scene di `Video.html`, dan `src/adegan.js` untuk topik pengguna. Isi bawaan hanya contoh.
+5. `cuplik`, perbaiki, lalu lanjut ke langkah 4 di "Alur" (VO, SFX, musik, render).
+
 ## Alur
 
 1. `buat_proyek` → dapat `proyek` (id). Atau mulai cepat: `daftar_templat` lalu `pakai_templat`

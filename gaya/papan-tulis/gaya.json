@@ -1,0 +1,37 @@
+{
+ "judul": "Papan Tulis",
+ "deskripsi": "Tulisan kapur yang tertulis perlahan, rumus, panah, siklus, lingkaran sorotan, penghapus.",
+ "cocok": "pelajaran sekolah, rumus, proses bertahap, siklus, konsep sains dan ekonomi",
+ "hindari": "jualan produk, horor",
+ "topik": ["pelajaran", "rumus", "sains", "matematika", "konsep", "sekolah"],
+ "font": ["kapur"],
+ "bersama": ["dasar.js"],
+ "kapsi": {"baris": 32, "maks": 1},
+ "scene": [
+  ["Judul", 4],
+  ["Bahan", 5],
+  ["Rumus", 5],
+  ["Siklus", 5.5],
+  ["Ingat", 5]
+ ],
+ "vo": [
+  ["Judul", "Fotosintesis itu seperti dapur di dalam daun."],
+  ["Bahan", "Bahannya air, karbon dioksida, dan cahaya matahari."],
+  ["Rumus", "Daun memasaknya menjadi gula, dan melepas oksigen."],
+  ["Siklus", "Pohon memberi kita oksigen, kita memberi pohon karbon dioksida."],
+  ["Ingat", "Jadi ingat, air, karbon dioksida, dan cahaya, menjadi gula dan oksigen."]
+ ],
+ "sfx": {"kapur": "pensil-dinding", "hapus": "sapu", "ding": "ding"},
+ "cue": [
+  ["C.Judul + 0.05", "kapur", 0.25],
+  ["C.Bahan", "hapus", 0.2],
+  ["C.Rumus", "hapus", 0.2],
+  ["C.Siklus", "hapus", 0.2],
+  ["C.Ingat", "hapus", 0.2],
+  ["P[2] + 0.4", "kapur", 0.22],
+  ["P[3] + 0.4", "kapur", 0.22],
+  ["P[4] + 0.4", "kapur", 0.22],
+  ["C.Ingat + 2.7", "ding", 0.2]
+ ],
+ "musik": {"gaya": ["light curious instrumental", "pizzicato strings and soft marimba", "104 BPM"], "awal": "playful learning groove", "akhir": "bright resolution"}
+}

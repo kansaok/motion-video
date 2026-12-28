@@ -85,6 +85,17 @@ async function jalankan() {
   }
   switch (perintah) {
     case 'init': {
+      // Pustaka gaya: `--gaya` mendaftar, `--gaya=<nama> <folder>` memulai proyek dari satu gaya visual.
+      if (bendera.gaya) {
+        const G = await import('../lib/gaya.mjs');
+        if (bendera.gaya === true) {
+          for (const g of G.daftar()) console.log(`  ${g.nama.padEnd(20)} ${g.judul} · ±${g.detik}s\n    cocok: ${g.cocok}`);
+          break;
+        }
+        const h = G.pasang(String(bendera.gaya), path.resolve(posisi[0] || '.'));
+        console.log(`  gaya ${h.gaya.judul} → ${h.src}\n  config: ${h.config}\n  baca gaya/${bendera.gaya}/PANDUAN.md, ganti naskah + src/adegan.js, lalu: motion plan --kering, motion all`);
+        break;
+      }
       /* Templat (P6-05): `motion init --templat` mendaftar, `--templat=<nama> <folder>` memulai
          proyek dari komposisi + config yang sudah teruji, tanpa zip Claude Design. */
       if (bendera.templat) {

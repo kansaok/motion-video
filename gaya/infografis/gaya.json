@@ -1,0 +1,40 @@
+{
+ "judul": "Infografis",
+ "deskripsi": "Kartu data flat modern: angka menghitung naik, chart, pictogram, tokoh sederhana.",
+ "cocok": "fakta dan angka, tips berurutan, perbandingan A vs B, statistik, edukasi bisnis/keuangan/kesehatan umum yang punya data",
+ "hindari": "cerita emosional tanpa angka, horor, lagu",
+ "topik": ["statistik", "tips", "perbandingan", "keuangan", "produktivitas", "fakta"],
+ "font": ["poppins"],
+ "kapsi": {"baris": 24, "maks": 2},
+ "scene": [
+  ["Buka", 4.5],
+  ["Seminggu", 5],
+  ["Berubah", 5.5],
+  ["Banding", 5],
+  ["Data", 5.5],
+  ["Tutup", 4.5]
+ ],
+ "vo": [
+  ["Buka", "Sepuluh menit baca tiap hari, kedengarannya kecil, tapi efeknya numpuk."],
+  ["Seminggu", "Dalam tujuh hari, lo selesai satu bab penuh tanpa merasa dikejar deadline."],
+  ["Berubah", "Tiga hal yang berubah: fokus lebih panjang, kosakata nambah, dan tidur lebih nyenyak."],
+  ["Banding", "Bandingin sama scroll tanpa henti: satu jam hilang, nggak ada yang nyangkut."],
+  ["Data", "Delapan puluh persen orang yang nyoba bilang mereka jadi lebih gampang mulai lagi besok."],
+  ["Tutup", "Jadi mulai malam ini, sepuluh menit aja, bukunya taruh di samping bantal."]
+ ],
+ "sfx": {"pop": "pop-thick", "sapu": "sapu", "hitung": "counter-tick", "ding": "jadi-ding"},
+ "cue": [
+  ["C.Seminggu", "sapu", 0.16],
+  ["C.Berubah", "sapu", 0.16],
+  ["C.Banding", "sapu", 0.16],
+  ["C.Data", "sapu", 0.16],
+  ["C.Tutup", "sapu", 0.16],
+  ["P[1] + 0.05", "hitung", 0.2],
+  ["C.Berubah + 0.3", "pop", 0.22],
+  ["P[3] + 1.2", "pop", 0.22, 2],
+  ["P[3] + 2.4", "pop", 0.22, 4],
+  ["P[5] + 0.1", "hitung", 0.2],
+  ["C.Tutup + 0.6", "ding", 0.22]
+ ],
+ "musik": {"gaya": ["bright modern corporate pop instrumental", "108 BPM", "clean plucks"], "awal": "light groove from the first beat", "akhir": "fuller and confident"}
+}

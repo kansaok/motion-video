@@ -17,6 +17,21 @@ function ambil(port, jalur) {
   });
 }
 
+test('layani: folder induk lewat symlink tetap dilayani, akar yang berupa symlink ditolak', async () => {
+  const {mkdtempSync, mkdirSync, realpathSync, rmSync, symlinkSync, writeFileSync} = await import('node:fs');
+  const os = await import('node:os');
+  const dasar = realpathSync(mkdtempSync(path.join(os.tmpdir(), 'motion-layani-')));
+  mkdirSync(path.join(dasar, 'nyata', 'src'), {recursive: true});
+  writeFileSync(path.join(dasar, 'nyata', 'src', 'a.html'), 'isi');
+  symlinkSync(path.join(dasar, 'nyata'), path.join(dasar, 'induk'));
+  symlinkSync(path.join(dasar, 'nyata', 'src'), path.join(dasar, 'akar'));
+  const status = async (dir) => { const s = await layani(dir); try { return (await fetch(`http://127.0.0.1:${s.port}/a.html`)).status; } finally { s.tutup(); } };
+  try {
+    assert.equal(await status(path.join(dasar, 'induk', 'src')), 200);
+    assert.equal(await status(path.join(dasar, 'akar')), 403);
+  } finally { rmSync(dasar, {recursive: true, force: true}); }
+});
+
 test('layani menolak traversal, berkas kerja, tersembunyi, dan symlink', async () => {
   const dasar = await mkdtemp(path.join(tmpdir(), 'motion-render-'));
   const akar = path.join(dasar, 'src'), saudara = path.join(dasar, 'src-rahasia');

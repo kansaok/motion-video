@@ -1,0 +1,33 @@
+{
+ "judul": "Siluet Horor",
+ "deskripsi": "Sosok hampir hitam di ruang amber/biru, pelita berkedip, kamera pelan, subtitle putih.",
+ "cocok": "cerita horor pendek, misteri malam, legenda, suasana mencekam tanpa gambar sadis",
+ "hindari": "jualan, edukasi, konten anak",
+ "topik": ["horor", "misteri", "hantu", "cerita malam", "urban legend"],
+ "font": ["serif"],
+ "kapsi": {"baris": 28, "maks": 2},
+ "tata": {"jeda": 0.7, "ekorBiasa": 1.8},
+ "scene": [
+  ["Ketukan", 4.4],
+  ["Kunci", 4.2],
+  ["Sosok", 4.4],
+  ["Kosong", 5]
+ ],
+ "vo": [
+  ["Ketukan", "Jam dua belas malam, ketukan itu datang lagi."],
+  ["Kunci", "Kuncinya berputar sendiri. Pelan sekali."],
+  ["Sosok", "Dia berdiri di sana. Tidak mengetuk lagi."],
+  ["Kosong", "Pintunya terbuka. Tapi tidak ada siapa-siapa."]
+ ],
+ "sfx": {"dengung": "drone-gelap", "kunci": "latch-click", "jantung": "heartbeat", "ketuk": "low-thud"},
+ "cue": [
+  ["C.Ketukan + 0.05", "dengung", 0.3],
+  ["C.Ketukan + 0.3", "ketuk", 0.35],
+  ["C.Ketukan + 0.75", "ketuk", 0.3],
+  ["C.Kunci + 1.2", "kunci", 0.35],
+  ["C.Sosok + 0.2", "jantung", 0.35],
+  ["C.Sosok + 1.9", "jantung", 0.35],
+  ["C.Kosong + 0.1", "dengung", 0.3]
+ ],
+ "musik": {"gaya": ["dark cinematic ambient instrumental", "low strings and deep drone", "60 BPM"], "awal": "uneasy low drone, constant presence", "akhir": "tension rises with high strings", "lufs": -21}
+}

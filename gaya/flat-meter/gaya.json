@@ -1,0 +1,37 @@
+{
+ "judul": "Flat Meter",
+ "deskripsi": "Nasihat keluarga 2D flat: header judul, meter HUD, tag, bubble mengetik, tokoh ayah, ibu, dan anak.",
+ "cocok": "parenting, nasihat rumah tangga, hubungan, kesehatan mental ringan, etika sehari-hari",
+ "hindari": "bongkar produk, horor",
+ "topik": ["parenting", "keluarga", "nasihat", "hubungan", "rumah tangga"],
+ "font": ["inter", "mono"],
+ "bersama": ["dasar.js", "tokoh.js"],
+ "kapsi": {"baris": 24, "maks": 2},
+ "scene": [
+  ["Masalah", 4.5],
+  ["Akibat", 4.5],
+  ["Cara", 5.5],
+  ["Hasil", 5],
+  ["Tanya", 4]
+ ],
+ "vo": [
+  ["Masalah", "Anak susah berhenti main HP, tiap malam jadi ribut."],
+  ["Akibat", "Begitu HP direbut, yang naik malah emosinya."],
+  ["Cara", "Coba kasih aba-aba, lima menit sebelum waktunya habis."],
+  ["Hasil", "Pelan-pelan, ia belajar menutup HP-nya sendiri."],
+  ["Tanya", "Kalau di rumahmu, biasanya pakai cara apa?"]
+ ],
+ "sfx": {"sapu": "whoosh-lembut", "pop": "pop-thick", "ketik": "typing"},
+ "cue": [
+  ["C.Akibat + 0.05", "sapu", 0.18],
+  ["C.Cara + 0.05", "sapu", 0.18],
+  ["C.Hasil + 0.05", "sapu", 0.18],
+  ["C.Tanya + 0.05", "sapu", 0.18],
+  ["C.Masalah + 0.8", "pop", 0.25],
+  ["C.Akibat + 0.25", "pop", 0.22],
+  ["C.Cara + 0.5", "ketik", 0.25],
+  ["C.Hasil + 0.25", "pop", 0.22],
+  ["C.Tanya + 0.3", "ketik", 0.22]
+ ],
+ "musik": {"gaya": ["warm acoustic instrumental", "soft guitar and light percussion", "92 BPM"], "awal": "friendly groove", "akhir": "reassuring and warm"}
+}
